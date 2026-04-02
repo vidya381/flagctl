@@ -1,0 +1,2 @@
+-- V1__placeholder.sql
+-- This file is a placeholder to establish the Flyway migration baseline.
