@@ -15,8 +15,11 @@ import java.time.Instant;
 public class Flag extends PanacheEntityBase {
     
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @GeneratedValue(strategy = GenerationType.UUID)
-    private String id;
+    private String uuid;
     
     @Column(nullable = false)
     private String name;
