@@ -15,7 +15,7 @@ public class Flag extends PanacheEntityBase {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String key;
     
-    @Column(unique = false, nullable = false)
+    @Column(nullable = false)
     private String name;
     
     @Column(length = 255)
