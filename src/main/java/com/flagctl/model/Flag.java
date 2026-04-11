@@ -2,6 +2,7 @@ package com.flagctl.model;
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,8 +13,10 @@ import java.time.Instant;
 @Table(name = "flags")
 @Entity
 public class Flag extends PanacheEntityBase {
+    
+    @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    private String key;
+    private String id;
     
     @Column(nullable = false)
     private String name;
