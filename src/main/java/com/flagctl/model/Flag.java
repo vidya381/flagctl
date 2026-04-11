@@ -1,18 +1,39 @@
 package com.flagctl.model;
-import io.quarkus.hibernate.orm.panache.PanacheEntity;
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Table;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import java.time.Instant;
 
+@Table(name = "flags")
 @Entity
-public class Flag extends PanacheEntity {
+public class Flag extends PanacheEntityBase {
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String key;
+    
+    @Column(unique = false, nullable = false)
     private String name;
+    
+    @Column(length = 255)
     private String description;
+    
+    @Column(nullable = false)
     private boolean enabled;
+
+    @Column(nullable = false)
     private int rolloutPercentage;
+    
+    @Column(length = 100, nullable = false)
     private String environment;
+    
+    @Column(nullable = false)
     private Instant createdAt;
+    
+    @Column(nullable = false)
     private Instant updatedAt;
 
     @PrePersist
