@@ -3,6 +3,7 @@ import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import java.util.UUID;
 import jakarta.persistence.Table;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,8 +19,8 @@ public class Flag extends PanacheEntityBase {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private String uuid;
+    @Column(nullable = false, unique = true, updatable = false)
+    private UUID uuid;
     
     @Column(nullable = false)
     private String name;
@@ -47,6 +48,10 @@ public class Flag extends PanacheEntityBase {
         Instant now = Instant.now();
         createdAt = now;
         updatedAt = now;
+
+        if(uuid == null) {
+            uuid = UUID.randomUUID();
+        }
     }
 
     @PreUpdate
